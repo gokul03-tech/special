@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #FFF9F4;
+    color: #49364B;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/65 backdrop-blur-xl border border-white/70 shadow-glass;
+  }
+
+  .glass-dark {
+    @apply bg-[#241933]/75 backdrop-blur-xl border border-white/15 shadow-2xl;
+  }
+
+  .btn-romantic {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-sm tracking-wide transition-all duration-300 bg-plum text-cream hover:bg-plum/90 hover:shadow-glow active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose focus-visible:ring-offset-2;
+  }
+
+  .btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-medium text-sm transition-all duration-300 bg-blush/80 text-plum border border-rose/30 hover:bg-blush hover:border-rose/60 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose focus-visible:ring-offset-2;
+  }
+
+  .editorial-kicker {
+    @apply uppercase tracking-[0.26em] text-[11px] font-semibold text-plum/65;
+  }
+}
+
+/* Custom delicate scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF9F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 149, 178, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(73, 54, 75, 0.45);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-twinkle,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
