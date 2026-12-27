@@ -96,17 +96,14 @@ export default function GalleryPage() {
       });
   }, []);
 
-  const allPhotos = Array.from(
-    new Map(
-      [
-        ...photos.filter((p) => !hiddenBuiltinIds.includes(p.id)),
-        ...BUILTIN_PHOTOS.filter((p) => !hiddenBuiltinIds.includes(p.id)),
-      ].map((p) => [
-        p.dataUrl || p.id,
-        p,
-      ])
-    ).values()
-  );
+  const visiblePhotos = photos.filter((p) => !hiddenBuiltinIds.includes(p.id));
+  const visibleIds = new Set(visiblePhotos.map((p) => p.id));
+  const allPhotos = [
+    ...visiblePhotos,
+    ...BUILTIN_PHOTOS.filter(
+      (p) => !hiddenBuiltinIds.includes(p.id) && !visibleIds.has(p.id)
+    ),
+  ];
 
   const filteredPhotos =
     selectedCategory === 'All'

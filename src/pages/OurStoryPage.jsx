@@ -154,7 +154,7 @@ export default function OurStoryPage({ onReplayIntro }) {
     }
   };
 
-  const allPhotos = [...photos, ...BUILTIN_PHOTOS];
+  const allPhotos = [...photos, ...BUILTIN_PHOTOS.filter((b) => !photos.some((p) => p.id === b.id))];
 
   const getEventPhotos = (event) =>
     allPhotos.filter(
