@@ -15,8 +15,14 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import { SECRET_MESSAGE_DATA } from '../data/secretMessageData';
+import {
+  SECRET_MESSAGE_DATA,
+  SECRET_STORAGE_KEY,
+  migrateLegacySecretMessages,
+} from '../data/secretMessageData';
 import { useLocalStorage } from '../utils/storage';
+
+migrateLegacySecretMessages();
 
 const NOTE_ICONS = {
   'sec-note-1': Mail,
@@ -77,10 +83,44 @@ function GiftSurprise() {
         <motion.span className="pointer-events-none absolute right-8 -top-3 text-rose/60 text-base" animate={{ y: [0, -9, 0] }} transition={{ duration: 2.8, repeat: Infinity, delay: 0.5 }}>💗</motion.span>
         <motion.span className="pointer-events-none absolute -right-1 bottom-24 text-rosegold/70 text-lg" animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2.4, repeat: Infinity }}>✧</motion.span>
 
-        <div className="relative h-[340px] sm:h-[380px] w-full flex items-end justify-center [perspective:1000px]">
+        <div className="relative z-0 h-[235px] sm:h-[255px] w-full flex items-end justify-center">
+          <motion.div
+            className="pointer-events-none flex justify-center"
+            initial={false}
+            animate={opened ? { y: 0, opacity: 1, scale: 1 } : { y: 120, opacity: 0, scale: 0.85 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: opened ? 0.25 : 0 }}
+          >
+            <motion.div
+              animate={opened ? { y: [0, -8, 0] } : { y: 0 }}
+              transition={opened ? { duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 } : { duration: 0.3 }}
+              className="flex items-end gap-2 sm:gap-3"
+            >
+              {GIFT_PHOTOS.map((photo, i) => (
+                <motion.div
+                  key={photo.src}
+                  animate={opened ? { rotate: i === 0 ? [-4, -2, -4] : [4, 2, 4], y: i === 0 ? [0, -4, 0] : [0, -7, 0] } : { rotate: 0, y: 0 }}
+                  transition={opened ? { duration: 4.2 + i * 0.4, repeat: Infinity, ease: 'easeInOut', delay: 1 + i * 0.15 } : { duration: 0.3 }}
+                  className={`rounded-[1rem] bg-[#fffafc] p-2 sm:p-2.5 pb-3 shadow-lift border border-white/90 ${i === 1 ? '-mb-2' : ''}`}
+                  style={{ width: i === 0 ? 'min(155px, 37vw)' : 'min(140px, 34vw)' }}
+                >
+                  <div className="overflow-hidden rounded-[0.7rem] bg-blush/20">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="block h-auto w-full object-contain"
+                      draggable="false"
+                    />
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
+
+        <div className="relative z-10 h-[210px] sm:h-[230px] w-full flex items-end justify-center [perspective:1000px]">
           <AnimatePresence>
             {opened && (
-              <div key={`burst-${burstKey}`} className="pointer-events-none absolute left-1/2 top-28 z-30">
+              <div key={`burst-${burstKey}`} className="pointer-events-none absolute left-1/2 top-0 z-30">
                 {burstPieces.map((p) => (
                   <motion.span
                     key={p.id}
@@ -96,46 +136,6 @@ function GiftSurprise() {
               </div>
             )}
           </AnimatePresence>
-
-          <motion.div
-            className="pointer-events-none absolute bottom-[150px] sm:bottom-[165px] z-20 flex justify-center"
-            initial={false}
-            animate={opened ? { y: -120, opacity: 1, scale: 1 } : { y: 80, opacity: 0, scale: 0.85 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: opened ? 0.25 : 0 }}
-          >
-            <motion.div
-              animate={opened ? { y: [0, -8, 0] } : { y: 0 }}
-              transition={opened ? { duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 } : { duration: 0.3 }}
-              className="flex items-end gap-2 sm:gap-3"
-            >
-              {GIFT_PHOTOS.map((photo, i) => (
-                <motion.div
-                  key={photo.src}
-                  animate={opened ? { rotate: i === 0 ? [-4, -2, -4] : [4, 2, 4], y: i === 0 ? [0, -4, 0] : [0, -7, 0] } : { rotate: 0, y: 0 }}
-                  transition={opened ? { duration: 4.2 + i * 0.4, repeat: Infinity, ease: 'easeInOut', delay: 1 + i * 0.15 } : { duration: 0.3 }}
-                  className={`rounded-[1rem] bg-[#fffafc] p-2 sm:p-2.5 pb-3 shadow-lift border border-white/90 ${i === 1 ? '-mb-2' : ''}`}
-                  style={{ width: i === 0 ? 'min(165px, 38vw)' : 'min(150px, 35vw)' }}
-                >
-                  <div className="overflow-hidden rounded-[0.7rem] bg-blush/20">
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      className="block h-auto w-full object-contain"
-                      draggable="false"
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-          <motion.p
-            className="pointer-events-none absolute top-[52px] sm:top-[48px] z-30 w-full text-center font-handwriting text-2xl text-plum"
-            initial={false}
-            animate={opened ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-            transition={{ duration: 0.5, delay: opened ? 0.6 : 0 }}
-          >
-            Surpriseee! It&apos;s meee! 😂❤️
-          </motion.p>
 
           <motion.button
             type="button"
@@ -195,6 +195,20 @@ function GiftSurprise() {
           </motion.button>
         </div>
 
+        <AnimatePresence>
+          {opened && (
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="mt-4 text-center font-handwriting text-2xl text-plum"
+            >
+              Surpriseee! It&apos;s meee! 😂❤️
+            </motion.p>
+          )}
+        </AnimatePresence>
+
         <p className="mt-3 text-center font-handwriting text-2xl text-plum">
           Open your little surprise, Azghai! 🥺❤️
         </p>
@@ -214,7 +228,7 @@ function GiftSurprise() {
 
 export default function SecretMessagesPage() {
   const [secretData, setSecretData] = useLocalStorage(
-    'azghai_secret_section_v3',
+    SECRET_STORAGE_KEY,
     SECRET_MESSAGE_DATA
   );
 

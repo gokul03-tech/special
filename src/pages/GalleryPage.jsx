@@ -13,10 +13,12 @@ import {
   LayoutGrid,
   CalendarDays,
   Sparkles,
+  RotateCcw,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { getAllPhotos, savePhoto, deletePhoto, optimizeImageFile } from '../utils/db';
 import { BUILTIN_PHOTOS } from '../data/photosData';
+import { useLocalStorage } from '../utils/storage';
 
 const CATEGORIES = [
   'All',
@@ -73,6 +75,10 @@ export default function GalleryPage() {
     year: '2025',
     category: 'Our First Memories',
   });
+  const [hiddenBuiltinIds, setHiddenBuiltinIds] = useLocalStorage(
+    'azghai_hidden_gallery_photos_v1',
+    []
+  );
 
   const fileInputRef = useRef(null);
   const slotInputRef = useRef(null);
@@ -91,7 +97,15 @@ export default function GalleryPage() {
   }, []);
 
   const allPhotos = Array.from(
-    new Map([...photos, ...BUILTIN_PHOTOS].map((p) => [p.dataUrl || p.id, p])).values()
+    new Map(
+      [
+        ...photos.filter((p) => !hiddenBuiltinIds.includes(p.id)),
+        ...BUILTIN_PHOTOS.filter((p) => !hiddenBuiltinIds.includes(p.id)),
+      ].map((p) => [
+        p.dataUrl || p.id,
+        p,
+      ])
+    ).values()
   );
 
   const filteredPhotos =
@@ -136,11 +150,16 @@ export default function GalleryPage() {
     }
   };
 
-  const handleDelete = async (id, e) => {
+  const handleDelete = async (photo, e) => {
     e?.stopPropagation();
-    await deletePhoto(id).catch(() => {});
-    setPhotos((prev) => prev.filter((p) => p.id !== id));
-    if (lightboxPhoto?.id === id) setLightboxPhoto(null);
+    await deletePhoto(photo.id).catch(() => {});
+    setPhotos((prev) => prev.filter((p) => p.id !== photo.id));
+    if (photo.isBuiltin) {
+      setHiddenBuiltinIds((prev) =>
+        prev.includes(photo.id) ? prev : [...prev, photo.id]
+      );
+    }
+    if (lightboxPhoto?.id === photo.id) setLightboxPhoto(null);
   };
 
   const startEdit = (photo, e) => {
@@ -271,26 +290,25 @@ export default function GalleryPage() {
               </h3>
               <p className="text-xs text-plum/55">{photo.date}</p>
             </div>
-            {!photo.isBuiltin && (
-              <div className="flex items-center gap-1 opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                <button
-                  type="button"
-                  onClick={(e) => startEdit(photo, e)}
-                  aria-label="Edit photo caption"
-                  className="rounded-full p-1.5 text-plum/70 hover:bg-blush/60"
-                >
-                  <Edit3 className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => handleDelete(photo.id, e)}
-                  aria-label="Delete photo"
-                  className="rounded-full p-1.5 text-plum/55 hover:bg-red-50 hover:text-red-500"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            )}
+            <div className="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+              <button
+                type="button"
+                onClick={(e) => startEdit(photo, e)}
+                aria-label="Edit photo caption"
+                className="rounded-full p-1.5 text-plum/70 hover:bg-blush/60"
+              >
+                <Edit3 className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => handleDelete(photo, e)}
+                aria-label="Delete photo"
+                title="Delete photo"
+                className="rounded-full p-1.5 text-plum/55 hover:bg-red-50 hover:text-red-500"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         )}
       </motion.article>
@@ -341,6 +359,17 @@ export default function GalleryPage() {
             )}
             <span>{uploading ? 'Optimizing & Saving…' : 'Upload Photos'}</span>
           </button>
+
+          {hiddenBuiltinIds.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setHiddenBuiltinIds([])}
+              className="btn-soft inline-flex items-center gap-1.5"
+            >
+              <RotateCcw className="h-4 w-4" />
+              <span>Restore {hiddenBuiltinIds.length} Deleted Photo{hiddenBuiltinIds.length > 1 ? 's' : ''}</span>
+            </button>
+          )}
 
           <div className="inline-flex rounded-full border border-white bg-white/80 p-1 shadow-sm">
             <button
@@ -552,9 +581,21 @@ export default function GalleryPage() {
                     {lightboxPhoto.date} • {lightboxPhoto.category}
                   </p>
                 </div>
-                <span className="text-xs text-plum/50">
-                  {lightboxIndex + 1} / {filteredPhotos.length}
-                </span>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={(e) => handleDelete(lightboxPhoto, e)}
+                    aria-label="Delete photo"
+                    title="Delete photo"
+                    className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-red-500 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete
+                  </button>
+                  <span className="text-xs text-plum/50">
+                    {lightboxIndex + 1} / {filteredPhotos.length}
+                  </span>
+                </div>
               </div>
             </motion.div>
           </motion.div>
