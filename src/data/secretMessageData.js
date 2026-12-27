@@ -8,24 +8,24 @@ export const SECRET_MESSAGE_DATA = {
   extraNotes: [
     {
       id: 'sec-note-1',
-      label: 'A Quiet Confession',
-      teaser: 'Tap to softly unseal',
+      label: "Things I Don't Say Often 💗",
+      teaser: 'A little note from my heart...',
       message:
-        'When you asked me on March 22 if I had considered everything, the truth is I only knew one thing for sure: talking to you felt like home.',
+        "Sometimes I don't express things properly, but that doesn't mean you aren't important to me. I have so many little things I want to tell you, but somehow I keep them to myself. Maybe I'm not always good at expressing things, but I hope you understand that you matter a lot to me. 🥺❤️",
     },
     {
       id: 'sec-note-2',
-      label: 'About Your Achievement',
-      teaser: 'For your Insight Global win',
+      label: "Okay, I Know I'm Difficult 😂",
+      teaser: 'Okay... hear me out 😅',
       message:
-        'I bragged about your Insight Global placement in my head way more times than I admitted out loud. You earned every bit of it.',
+        "I know I can be over-possessive and sometimes make a big deal out of small things. I'm not perfect, di. I know there are situations where I should have handled things better. I'm genuinely trying to understand you better and improve myself. Konjam patience kuduthuko, okay? 😂❤️",
     },
     {
       id: 'sec-note-3',
-      label: 'Little Detail I Remember',
-      teaser: 'Tap to reveal',
+      label: 'One Little Request 🥺',
+      teaser: 'Just one small thing...',
       message:
-        'Still keep that BMW toy car close and still smile whenever I remember our 3 AM Truth or Dare calls.',
+        "Whenever something bothers us, let's try to talk about it instead of keeping it inside. I don't want small misunderstandings to take away our happy moments. Both of us can make mistakes, but let's try to understand each other and work things out together. Seri ya, my love? 🫂💗",
     },
   ],
 };
