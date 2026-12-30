@@ -15,6 +15,9 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import SceneFrame from '../three/SceneFrame';
+import PhotoFallbackGrid from '../three/PhotoFallbackGrid';
+import { PHOTO_CATALOG } from '../data/photoCatalog';
 import {
   SECRET_MESSAGE_DATA,
   SECRET_STORAGE_KEY,
@@ -100,7 +103,7 @@ function GiftSurprise() {
                   key={photo.src}
                   animate={opened ? { rotate: i === 0 ? [-4, -2, -4] : [4, 2, 4], y: i === 0 ? [0, -4, 0] : [0, -7, 0] } : { rotate: 0, y: 0 }}
                   transition={opened ? { duration: 4.2 + i * 0.4, repeat: Infinity, ease: 'easeInOut', delay: 1 + i * 0.15 } : { duration: 0.3 }}
-                  className={`rounded-[1rem] bg-[#fffafc] p-2 sm:p-2.5 pb-3 shadow-lift border border-white/90 ${i === 1 ? '-mb-2' : ''}`}
+                  className={`rounded-[1rem] bg-[#FFFFFF] p-2 sm:p-2.5 pb-3 shadow-lift border border-white/90 ${i === 1 ? '-mb-2' : ''}`}
                   style={{ width: i === 0 ? 'min(155px, 37vw)' : 'min(140px, 34vw)' }}
                 >
                   <div className="overflow-hidden rounded-[0.7rem] bg-blush/20">
@@ -257,6 +260,35 @@ export default function SecretMessagesPage() {
         title={secretData.heading}
         subtitle="A quiet envelope kept closed until you tap it. You can also edit this message directly in the page or inside src/data/secretMessageData.js."
       />
+
+      {/* Cinematic 3D Letter Stage */}
+      <section className="mx-auto mb-12 max-w-5xl overflow-hidden rounded-[2rem] border border-gold/30 bg-navy bg-cinematic-mesh shadow-cinematic">
+        <div className="relative h-[280px] sm:h-[360px]">
+          <SceneFrame
+            id="cinematic-letter"
+            load={() => import('../three/scenes/CinematicLetter')}
+            fallback={
+              <div className="flex h-full flex-col items-center justify-center p-8 text-center">
+                <Sparkles className="h-7 w-7 text-gold" />
+                <p className="mt-3 font-serif text-2xl text-warmcream">A letter sealed in gold for Azghai</p>
+                <div className="mt-5 w-full max-w-2xl">
+                  <PhotoFallbackGrid photos={PHOTO_CATALOG.slice(0, 4)} />
+                </div>
+              </div>
+            }
+            className="absolute inset-0"
+            sceneProps={{
+              opened: envelopeOpen,
+              photos: PHOTO_CATALOG.slice(0, 2),
+            }}
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/30" />
+          <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-navy/70 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+            <Sparkles className="h-3 w-3" />
+            <span>Cinematic Letter Presentation</span>
+          </div>
+        </div>
+      </section>
 
       {/* Primary Locked Envelope */}
       <section className="mx-auto max-w-2xl mb-12">

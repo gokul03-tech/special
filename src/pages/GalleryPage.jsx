@@ -16,8 +16,10 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import Cinematic3DStage from '../components/Cinematic3DStage';
 import { getAllPhotos, savePhoto, deletePhoto, optimizeImageFile } from '../utils/db';
 import { BUILTIN_PHOTOS } from '../data/photosData';
+import { DISPLAY_STYLES, enrichPhoto } from '../data/photoCatalog';
 import { useLocalStorage } from '../utils/storage';
 
 const CATEGORIES = [
@@ -66,7 +68,8 @@ export default function GalleryPage() {
   const [uploading, setUploading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [viewMode, setViewMode] = useState('masonry'); // 'masonry' | 'grouped'
+  const [viewMode, setViewMode] = useState('masonry'); // 'masonry' | 'grouped' | 'cinema'
+  const [cinemaStyle, setCinemaStyle] = useState('universe');
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
   const [editingPhotoId, setEditingPhotoId] = useState(null);
   const [editDraft, setEditDraft] = useState({
@@ -74,6 +77,8 @@ export default function GalleryPage() {
     date: '',
     year: '2025',
     category: 'Our First Memories',
+    description: '',
+    displayStyle: 'polaroid',
   });
   const [hiddenBuiltinIds, setHiddenBuiltinIds] = useLocalStorage(
     'azghai_hidden_gallery_photos_v1',
@@ -167,6 +172,8 @@ export default function GalleryPage() {
       date: photo.date || '',
       year: photo.year || (photo.date?.slice(0, 4) || '2025'),
       category: photo.category || 'Special Days',
+      description: photo.description || '',
+      displayStyle: photo.displayStyle || 'polaroid',
     });
   };
 
@@ -241,6 +248,24 @@ export default function GalleryPage() {
               placeholder="Write a caption..."
               className="w-full rounded-xl border border-rose/35 px-3 py-1.5 text-sm focus:outline-none"
             />
+            <textarea
+              rows={2}
+              value={editDraft.description}
+              onChange={(e) => setEditDraft({ ...editDraft, description: e.target.value })}
+              placeholder="Write a short description..."
+              className="w-full rounded-xl border border-rose/35 px-3 py-1.5 text-xs focus:outline-none"
+            />
+            <select
+              value={editDraft.displayStyle}
+              onChange={(e) => setEditDraft({ ...editDraft, displayStyle: e.target.value })}
+              className="w-full rounded-xl border border-rose/35 px-2.5 py-1.5 text-xs focus:outline-none"
+            >
+              {DISPLAY_STYLES.map((s) => (
+                <option key={s.id} value={s.id}>
+                  Display style: {s.label}
+                </option>
+              ))}
+            </select>
             <div className="grid grid-cols-2 gap-2">
               <input
                 type="text"
@@ -389,6 +414,16 @@ export default function GalleryPage() {
               <CalendarDays className="h-3.5 w-3.5" />
               By Year &amp; Event
             </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('cinema')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                viewMode === 'cinema' ? 'bg-plum text-cream' : 'text-plum/75'
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              3D Cinema
+            </button>
           </div>
         </div>
       </PageHeader>
@@ -483,6 +518,31 @@ export default function GalleryPage() {
             Any photo you upload for {selectedCategory === 'All' ? 'our memories' : selectedCategory}{' '}
             will appear here in a Polaroid masonry layout and stay saved locally.
           </p>
+        </div>
+      ) : viewMode === 'cinema' ? (
+        <div>
+          <div className="mb-5 flex flex-wrap items-center justify-center gap-2">
+            {DISPLAY_STYLES.map((style) => (
+              <button
+                key={style.id}
+                type="button"
+                onClick={() => setCinemaStyle(style.id)}
+                className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
+                  cinemaStyle === style.id
+                    ? 'bg-navy text-gold shadow-sm'
+                    : 'border border-gold/40 bg-warmcream text-navy/80 hover:bg-gold/20'
+                }`}
+              >
+                {style.label}
+              </button>
+            ))}
+          </div>
+          <Cinematic3DStage
+            key={cinemaStyle}
+            styleId={cinemaStyle}
+            photos={filteredPhotos.map(enrichPhoto)}
+            height="h-[440px] sm:h-[560px]"
+          />
         </div>
       ) : viewMode === 'masonry' ? (
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">

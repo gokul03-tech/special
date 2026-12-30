@@ -19,7 +19,7 @@ class WebGLErrorBoundary extends Component {
   }
 }
 
-function SculptedHeartMesh() {
+function SculptedHeartMesh({ isCelebrating = false }) {
   const meshRef = useRef(null);
 
   const geometry = useMemo(() => {
@@ -35,12 +35,12 @@ function SculptedHeartMesh() {
     shape.bezierCurveTo(x + 0.7, y, x + 0.5, y + 0.5, x + 0.5, y + 0.5);
 
     const extrudeSettings = {
-      depth: 0.42,
+      depth: 0.46,
       bevelEnabled: true,
-      bevelSegments: 8,
+      bevelSegments: 10,
       steps: 2,
-      bevelSize: 0.16,
-      bevelThickness: 0.16,
+      bevelSize: 0.18,
+      bevelThickness: 0.18,
     };
 
     const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
@@ -52,25 +52,41 @@ function SculptedHeartMesh() {
   useFrame((state) => {
     if (!meshRef.current) return;
     const t = state.clock.getElapsedTime();
-    meshRef.current.rotation.y = Math.sin(t * 0.6) * 0.45 + state.pointer.x * 0.4;
+    meshRef.current.rotation.y = Math.sin(t * (isCelebrating ? 1.5 : 0.65)) * 0.45 + state.pointer.x * 0.45;
     meshRef.current.rotation.x = Math.cos(t * 0.5) * 0.12 - state.pointer.y * 0.25;
-    const pulse = 1 + Math.sin(t * 1.8) * 0.035;
-    meshRef.current.scale.setScalar(pulse * 1.15);
+    // Realistic lub-dub heartbeat rhythm
+    const beat = Math.pow(Math.max(0, Math.sin(t * (isCelebrating ? 4.2 : 2.4))), 4) * 0.09;
+    const baseScale = isCelebrating ? 1.26 : 1.18;
+    meshRef.current.scale.setScalar((1 + beat) * baseScale);
   });
 
   return (
-    <Float speed={2} rotationIntensity={0.25} floatIntensity={0.6}>
+    <Float speed={isCelebrating ? 3.2 : 2} rotationIntensity={0.25} floatIntensity={0.55}>
       <mesh ref={meshRef} geometry={geometry} castShadow>
         <meshPhysicalMaterial
-          color="#D995B2"
-          emissive="#49364B"
-          emissiveIntensity={0.18}
-          roughness={0.18}
-          metalness={0.25}
-          clearcoat={0.9}
-          clearcoatRoughness={0.12}
-          reflectivity={0.9}
+          color="#9E354B"
+          emissive="#641C32"
+          emissiveIntensity={0.35}
+          roughness={0.1}
+          metalness={0.15}
+          clearcoat={1}
+          clearcoatRoughness={0.05}
+          reflectivity={1}
         />
+        <group rotation={[0, 0, -0.55]} position={[0, 0, 0.35]}>
+          <mesh rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.045, 0.045, 3.2, 16]} />
+            <meshStandardMaterial color="#D6AD72" metalness={0.92} roughness={0.16} />
+          </mesh>
+          <mesh position={[1.62, 0, 0]} rotation={[0, Math.PI / 4, 0]}>
+            <coneGeometry args={[0.18, 0.42, 4]} />
+            <meshStandardMaterial color="#D6AD72" metalness={0.92} roughness={0.16} />
+          </mesh>
+          <mesh position={[-1.62, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <torusGeometry args={[0.18, 0.04, 8, 24]} />
+            <meshStandardMaterial color="#D6AD72" metalness={0.92} roughness={0.16} />
+          </mesh>
+        </group>
       </mesh>
     </Float>
   );
@@ -98,10 +114,10 @@ export default function Heart3D({ className = 'h-[320px] sm:h-[380px] w-full' })
           dpr={[1, 2]}
           gl={{ alpha: true, antialias: true }}
         >
-          <ambientLight intensity={1.1} color="#FFF9F4" />
-          <directionalLight position={[4, 5, 6]} intensity={1.8} color="#FFEBF3" />
-          <pointLight position={[-4, -3, 3]} intensity={1.1} color="#DCD1F1" />
-          <pointLight position={[2, -2, -2]} intensity={0.7} color="#D995B2" />
+          <ambientLight intensity={0.95} color="#F5EBDD" />
+          <directionalLight position={[4, 5, 6]} intensity={2.1} color="#FFF4DF" />
+          <pointLight position={[-4, -3, 3]} intensity={1.4} color="#9E354B" />
+          <pointLight position={[2, -2, -2]} intensity={0.9} color="#D6AD72" />
           <SculptedHeartMesh />
           <Sparkles
             count={42}
@@ -109,7 +125,7 @@ export default function Heart3D({ className = 'h-[320px] sm:h-[380px] w-full' })
             size={2.6}
             speed={0.45}
             opacity={0.85}
-            color="#D995B2"
+            color="#D6AD72"
           />
         </Canvas>
       </WebGLErrorBoundary>

@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import FloatingAtmosphere from './FloatingAtmosphere';
+import CinematicIntroBanner from './CinematicIntroBanner';
 
 const ARTICLES = [
   {
@@ -85,17 +86,17 @@ function CuteDoodle({ kind }) {
     return (
       <svg
         viewBox="0 0 36 36"
-        className="h-7 w-7 text-[#8B5E3C]"
+        className="h-7 w-7 text-[#641C32]"
         fill="currentColor"
         aria-hidden="true"
       >
         <circle cx="10" cy="10" r="4.5" />
         <circle cx="26" cy="10" r="4.5" />
         <circle cx="18" cy="19" r="10.5" />
-        <circle cx="14.5" cy="17" r="1.4" fill="#FFF9F4" />
-        <circle cx="21.5" cy="17" r="1.4" fill="#FFF9F4" />
-        <ellipse cx="18" cy="21" rx="3.4" ry="2.5" fill="#F7DDE8" />
-        <circle cx="18" cy="20.2" r="1.1" fill="#49364B" />
+        <circle cx="14.5" cy="17" r="1.4" fill="#F5EBDD" />
+        <circle cx="21.5" cy="17" r="1.4" fill="#F5EBDD" />
+        <ellipse cx="18" cy="21" rx="3.4" ry="2.5" fill="#F5EBDD" />
+        <circle cx="18" cy="20.2" r="1.1" fill="#350B18" />
       </svg>
     );
   }
@@ -131,7 +132,7 @@ export default function AgreementPage({ onAccepted }) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    ctx.strokeStyle = '#4A3222';
+    ctx.strokeStyle = '#350B18';
     ctx.lineWidth = 2.2;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -194,7 +195,7 @@ export default function AgreementPage({ onAccepted }) {
         particleCount: 110,
         spread: 85,
         origin: { y: 0.6 },
-        colors: ['#F7DDE8', '#DCD1F1', '#D995B2', '#C88D84', '#FFF9F4'],
+        colors: ['#F5EBDD', '#9E354B', '#D6AD72', '#D6AD72', '#F5EBDD'],
       });
     }, 1800);
 
@@ -214,13 +215,14 @@ export default function AgreementPage({ onAccepted }) {
       transition={{ duration: 0.7 }}
       className={`fixed inset-0 z-50 overflow-y-auto px-4 py-8 sm:py-12 transition-colors duration-1000 ${
         isCutePhase
-          ? 'bg-gradient-to-br from-blush via-lavender to-cream'
-          : 'bg-gradient-to-b from-[#F5E9D0] via-[#FBF4E4] to-[#EFE0C1]'
+          ? 'bg-gradient-to-br from-burgundy via-crimson to-wine'
+          : 'bg-crimson bg-cinematic-mesh'
       }`}
     >
       {isCutePhase && <FloatingAtmosphere density="normal" />}
 
-      <div className="relative z-10 mx-auto flex min-h-full max-w-3xl items-center justify-center">
+      <div className="relative z-10 mx-auto flex min-h-full max-w-3xl flex-col items-center justify-center">
+        <CinematicIntroBanner className="mb-5 h-[150px] w-full sm:h-[180px]" />
         <AnimatePresence mode="wait">
           {(stage === 'contract' || stage === 'stamped') && (
             <motion.form
@@ -230,30 +232,30 @@ export default function AgreementPage({ onAccepted }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, rotate: -1 }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full rounded-2xl border-2 border-[#C59B43]/70 bg-[#FCF6E8] p-5 sm:p-10 text-[#4A3222] shadow-[0_28px_70px_rgba(74,50,34,0.22)]"
+              className="relative w-full rounded-2xl border-2 border-[#D6AD72]/70 bg-[#F5EBDD] p-5 sm:p-10 text-[#350B18] shadow-[0_28px_70px_rgba(74,50,34,0.22)]"
             >
               {/* Inner Gold Royal Double-Border */}
-              <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#C59B43]/45" />
+              <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#D6AD72]/45" />
 
               {/* Hidden Corner Childish Doodles that peek on hover */}
               <motion.div
                 whileHover={{ scale: 1.3, rotate: 12 }}
-                className="absolute -top-3 -left-3 hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-blush border border-[#C59B43]/50 shadow-sm cursor-default"
+                className="absolute -top-3 -left-3 hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-ivory border border-[#D6AD72]/70 shadow-sm cursor-default"
                 title="Hidden doodle!"
               >
                 <CuteDoodle kind="teddy" />
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.3, rotate: -12 }}
-                className="absolute -top-3 -right-3 hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-lavender border border-[#C59B43]/50 shadow-sm cursor-default"
+                className="absolute -top-3 -right-3 hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-ivory border border-[#D6AD72]/70 shadow-sm cursor-default"
                 title="Hidden doodle!"
               >
                 <CuteDoodle kind="star" />
               </motion.div>
 
               {/* Document Header */}
-              <div className="relative z-10 border-b-2 border-[#C59B43]/40 pb-6 text-center">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#6B4A1F]">
+              <div className="relative z-10 border-b-2 border-[#D6AD72]/40 pb-6 text-center">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#D6AD72]">
                     <span>OFFICIAL DOCUMENT NO. 001</span>
                     <span className="rounded border border-red-800/50 bg-red-900/10 px-2.5 py-0.5 text-red-900">
                       CLASSIFICATION: TOP SECRET ROMANTIC DOCUMENT
@@ -264,12 +266,12 @@ export default function AgreementPage({ onAccepted }) {
                     The 2027 New Year Love Agreement
                   </h1>
 
-                  <p className="mt-3 font-serif text-base sm:text-lg italic text-[#6B4A1F]">
+                  <p className="mt-3 font-serif text-base sm:text-lg italic text-[#D6AD72]">
                     One new year. One little agreement. Unlimited cuteness.
                   </p>
 
-                  <div className="mt-4 inline-block rounded-xl border border-[#C59B43]/50 bg-[#F5EAD2] px-5 py-2.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6B4A1F]">
+                  <div className="mt-4 inline-block rounded-xl border border-[#D6AD72]/50 bg-[#F5EBDD] px-5 py-2.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6AD72]">
                       Issued exclusively to:
                     </p>
                   <p className="mt-0.5 font-serif text-xl sm:text-2xl font-bold tracking-wider text-plum">
@@ -281,7 +283,7 @@ export default function AgreementPage({ onAccepted }) {
               {/* Articles */}
               <div className="relative z-10 mt-6 space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6B4A1F]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D6AD72]">
                     Please initial/check each article below
                   </p>
                   <button
@@ -309,8 +311,8 @@ export default function AgreementPage({ onAccepted }) {
                       transition={{ duration: 0.35, delay: idx * 0.05 }}
                       className={`group relative flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 transition-all ${
                         isChecked
-                          ? 'border-[#C59B43] bg-[#F6EBD3]/90 shadow-sm'
-                          : 'border-[#C59B43]/30 bg-white/55 hover:bg-[#F9F1DF]'
+                          ? 'border-[#D6AD72] bg-[#F5EBDD]/90 shadow-sm'
+                          : 'border-[#D6AD72]/30 bg-white/55 hover:bg-[#F5EBDD]'
                       }`}
                     >
                       <input
@@ -324,7 +326,7 @@ export default function AgreementPage({ onAccepted }) {
                         className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
                           isChecked
                             ? 'border-plum bg-plum text-cream'
-                            : 'border-[#7B5A2D]/50 bg-white'
+                            : 'border-[#D6AD72]/50 bg-white'
                         }`}
                       >
                         {isChecked && <Check className="h-3.5 w-3.5" />}
@@ -334,7 +336,7 @@ export default function AgreementPage({ onAccepted }) {
                         <h2 className="font-serif text-base sm:text-lg font-bold tracking-wide text-plum">
                           {article.code}
                         </h2>
-                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#3A2617]">
+                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#350B18]">
                           {article.body}
                         </p>
                       </div>
@@ -349,8 +351,8 @@ export default function AgreementPage({ onAccepted }) {
               </div>
 
               {/* Final Declaration */}
-              <div className="relative z-10 mt-6 rounded-xl border border-[#C59B43]/55 bg-[#F5EAD2] p-4 text-center">
-                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#6B4A1F]">
+              <div className="relative z-10 mt-6 rounded-xl border border-[#D6AD72]/55 bg-[#F5EBDD] p-4 text-center">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D6AD72]">
                   Final Declaration
                 </p>
                 <p className="mt-1.5 font-serif text-sm sm:text-base italic text-plum">
@@ -361,13 +363,13 @@ export default function AgreementPage({ onAccepted }) {
               </div>
 
               {/* Signature Section */}
-              <div className="relative z-10 mt-7 rounded-2xl border-2 border-[#C59B43]/60 bg-[#FBF3E1] p-5 sm:p-6">
+              <div className="relative z-10 mt-7 rounded-2xl border-2 border-[#D6AD72]/60 bg-[#F5EBDD] p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="royal-signature-input"
                     className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-plum"
                   >
-                    <Feather className="h-4 w-4 text-[#8A632B]" />
+                    <Feather className="h-4 w-4 text-[#D6AD72]" />
                     AUTHORIZED VISITOR SIGNATURE
                   </label>
 
@@ -375,7 +377,7 @@ export default function AgreementPage({ onAccepted }) {
                     <button
                       type="button"
                       onClick={() => setNameInput('Aries Nathya')}
-                      className="rounded-full border border-[#C59B43]/70 bg-white px-3 py-1 text-[11px] font-semibold text-plum hover:bg-blush/60"
+                      className="rounded-full border border-[#D6AD72]/70 bg-white px-3 py-1 text-[11px] font-semibold text-crimson hover:bg-gold/20"
                     >
                       Fill: Aries Nathya
                     </button>
@@ -383,7 +385,7 @@ export default function AgreementPage({ onAccepted }) {
                       <button
                         type="button"
                         onClick={() => setNameInput('')}
-                        className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#6B4A1F] hover:bg-white/80"
+                        className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#D6AD72] hover:bg-white/80"
                       >
                         Clear
                       </button>
@@ -391,7 +393,7 @@ export default function AgreementPage({ onAccepted }) {
                   </div>
                 </div>
 
-                <div className="mt-3 rounded-xl border border-[#C59B43]/60 bg-[#FFFDF8] px-4 py-2 shadow-inner">
+                <div className="mt-3 rounded-xl border border-[#D6AD72]/60 bg-[#FFFFFF] px-4 py-2 shadow-inner">
                   <input
                     id="royal-signature-input"
                     type="text"
@@ -403,11 +405,11 @@ export default function AgreementPage({ onAccepted }) {
                     aria-label="Authorized visitor signature name"
                     className="w-full bg-transparent px-2 py-1.5 font-handwriting text-3xl text-plum placeholder:text-plum/40 focus:outline-none"
                   />
-                  <div className="h-0.5 w-full bg-[#7B5A2D]/30 overflow-hidden rounded-full">
+                  <div className="h-0.5 w-full bg-[#D6AD72]/30 overflow-hidden rounded-full">
                     <motion.div
                       animate={{ width: nameMatches ? '100%' : '0%' }}
                       transition={{ duration: 0.4 }}
-                      className="h-full bg-gradient-to-r from-[#C59B43] via-red-700 to-plum"
+                      className="h-full bg-gradient-to-r from-[#D6AD72] via-red-700 to-plum"
                     />
                   </div>
                 </div>
@@ -422,14 +424,14 @@ export default function AgreementPage({ onAccepted }) {
                   </p>
                 )}
                 {nameMatches && (
-                  <p className="mt-2.5 text-xs font-semibold text-[#7A3B2E]">
+                  <p className="mt-2.5 text-xs font-semibold text-[#641C32]">
                     Signature verified — you can accept the agreement below ❤️
                   </p>
                 )}
 
                 {/* Optional Handwritten Drawing Pad */}
                 <div className="mt-4">
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#6B4A1F] mb-1.5">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#D6AD72] mb-1.5">
                     <span>Optional handwritten signature pad:</span>
                     {hasDrawn && (
                       <button
@@ -454,13 +456,13 @@ export default function AgreementPage({ onAccepted }) {
                     onTouchMove={moveDraw}
                     onTouchEnd={endDraw}
                     aria-label="Optional handwritten signature drawing pad"
-                    className="h-24 w-full cursor-crosshair touch-none rounded-xl border border-dashed border-[#C59B43]/80 bg-[#FFFDF8]"
+                    className="h-24 w-full cursor-crosshair touch-none rounded-xl border border-dashed border-[#D6AD72]/80 bg-[#FFFFFF]"
                   />
                 </div>
               </div>
 
               {/* Prominent Approval Section */}
-              <div className="relative z-10 mt-7 rounded-2xl border-2 border-[#C59B43] bg-gradient-to-br from-[#FFFDF7] via-[#FBF0DA] to-[#F4E2C4] p-5 sm:p-7 shadow-[0_14px_40px_rgba(120,82,42,0.18)]">
+              <div className="relative z-10 mt-7 rounded-2xl border-2 border-[#D6AD72] bg-gradient-to-br from-[#FFFFFF] via-[#F5EBDD] to-[#F5EBDD] p-5 sm:p-7 shadow-[0_14px_40px_rgba(120,82,42,0.18)]">
                 <div className="flex flex-col sm:flex-row items-center gap-5">
                   <motion.div
                     animate={
@@ -473,8 +475,8 @@ export default function AgreementPage({ onAccepted }) {
                         ? { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
                         : { duration: 0.3 }
                     }
-                    className={`flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-[#C59B43] bg-red-800 text-cream shadow-lg ${
-                      stage !== 'contract' ? 'ring-4 ring-[#C59B43]/55' : ''
+                    className={`flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-[#D6AD72] bg-red-800 text-cream shadow-lg ${
+                      stage !== 'contract' ? 'ring-4 ring-[#D6AD72]/55' : ''
                     }`}
                   >
                     <ShieldCheck className="h-8 w-8" />
@@ -484,13 +486,13 @@ export default function AgreementPage({ onAccepted }) {
                   </motion.div>
 
                   <div className="flex-1 text-center sm:text-left">
-                    <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.24em] text-[#6B4A1F]">
+                    <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.24em] text-[#D6AD72]">
                       Official Approval Seal
                     </p>
                     <p className="mt-1 font-serif text-2xl sm:text-3xl font-extrabold tracking-wide text-red-800">
                       APPROVED BY ARIES NATHYA ❤️
                     </p>
-                    <p className="mt-1 text-xs sm:text-sm font-medium text-[#4A3222]">
+                    <p className="mt-1 text-xs sm:text-sm font-medium text-[#350B18]">
                       {stage === 'contract'
                         ? 'Sign above with your name to activate this seal.'
                         : 'Signed and sealed — welcome to the little world made with love.'}
@@ -514,12 +516,12 @@ export default function AgreementPage({ onAccepted }) {
                   )}
                 </AnimatePresence>
 
-                <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#C59B43]/45 pt-5">
+                <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#D6AD72]/45 pt-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#C59B43] bg-red-800 text-cream shadow-md">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#D6AD72] bg-red-800 text-cream shadow-md">
                       <Heart className="h-5 w-5 fill-current" />
                     </div>
-                    <div className="text-left text-xs text-[#4A3222]">
+                    <div className="text-left text-xs text-[#350B18]">
                       <p className="font-bold uppercase tracking-wider">Royal Seal of Cuteness</p>
                       <p>Valid for unlimited smiles</p>
                     </div>
@@ -530,8 +532,8 @@ export default function AgreementPage({ onAccepted }) {
                     disabled={!canAccept}
                     className={`w-full sm:w-auto rounded-full px-7 py-3.5 text-sm font-bold tracking-wide transition-all ${
                       canAccept
-                        ? 'bg-gradient-to-r from-[#E2A6C1] via-[#C88D84] to-[#B9786F] text-[#FFFDF8] ring-2 ring-[#C59B43] shadow-[0_10px_30px_rgba(200,141,132,0.45)] hover:brightness-105 hover:shadow-glow active:scale-[0.98]'
-                        : 'cursor-not-allowed bg-[#C9B8A3]/70 text-[#4A3222]/80 opacity-70'
+                        ? 'bg-gradient-to-r from-[#9E354B] via-[#D6AD72] to-[#9E354B] text-[#FFFFFF] ring-2 ring-[#D6AD72] shadow-[0_10px_30px_rgba(200,141,132,0.45)] hover:brightness-105 hover:shadow-glow active:scale-[0.98]'
+                        : 'cursor-not-allowed bg-[#9E354B]/70 text-[#350B18]/80 opacity-70'
                     }`}
                   >
                     I ACCEPT THESE RIDICULOUS TERMS ❤️
@@ -549,12 +551,12 @@ export default function AgreementPage({ onAccepted }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-xl rounded-[2.5rem] border-2 border-[#C59B43]/80 bg-[#FFFDF9] p-8 sm:p-12 text-center shadow-[0_20px_60px_rgba(73,54,75,0.2)]"
+              className="w-full max-w-xl rounded-[2.5rem] border-2 border-[#D6AD72]/80 bg-[#FFFFFF] p-8 sm:p-12 text-center shadow-[0_20px_60px_rgba(73,54,75,0.2)]"
             >
               <motion.div
                 animate={{ scale: [1, 1.15, 1], rotate: [0, 6, -6, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#C59B43] bg-red-800 text-cream shadow-md"
+                className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#D6AD72] bg-red-800 text-cream shadow-md"
               >
                 <ShieldCheck className="h-8 w-8" />
               </motion.div>

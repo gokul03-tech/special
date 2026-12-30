@@ -17,9 +17,9 @@ export default function FloatingAtmosphere({ theme = 'light', density = 'normal'
     }));
   }, [density]);
 
-  const starColor = theme === 'dark' ? 'text-blush/70' : 'text-rose/45';
-  const heartColor = theme === 'dark' ? 'text-rose/45' : 'text-rose/35';
-  const petalColor = theme === 'dark' ? 'text-lavender/45' : 'text-lavender/75';
+  const starColor = theme === 'dark' ? 'text-gold/75' : 'text-gold/60';
+  const heartColor = theme === 'dark' ? 'text-roseRed/60' : 'text-roseRed/35';
+  const petalColor = theme === 'dark' ? 'text-gold/45' : 'text-burgundy/25';
 
   return (
     <div

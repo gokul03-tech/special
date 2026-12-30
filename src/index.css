@@ -9,8 +9,8 @@
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    background-color: #FFF9F4;
-    color: #49364B;
+    background-color: #F5EBDD;
+    color: #350B18;
     overflow-x: hidden;
   }
 
@@ -21,23 +21,58 @@
 
 @layer components {
   .glass-card {
-    @apply bg-white/65 backdrop-blur-xl border border-white/70 shadow-glass;
+    background-color: rgba(255, 255, 255, 0.78);
+    border-color: rgba(214, 173, 114, 0.35);
+    box-shadow: 0 8px 32px rgba(53, 11, 24, 0.14);
+    @apply backdrop-blur-xl border;
   }
 
   .glass-dark {
-    @apply bg-[#241933]/75 backdrop-blur-xl border border-white/15 shadow-2xl;
+    background-color: rgba(33, 7, 17, 0.85);
+    border-color: rgba(214, 173, 114, 0.3);
+    box-shadow: 0 30px 80px rgba(33, 7, 17, 0.55);
+    @apply backdrop-blur-xl border;
+  }
+
+  .cinematic-panel {
+    background-color: #350B18;
+    background-image: radial-gradient(at 18% 12%, rgba(100, 28, 50, 0.92) 0px, transparent 55%),
+      radial-gradient(at 82% 18%, rgba(214, 173, 114, 0.24) 0px, transparent 48%),
+      radial-gradient(at 50% 88%, rgba(33, 7, 17, 0.96) 0px, transparent 60%);
+    color: #F5EBDD;
+    border-color: rgba(214, 173, 114, 0.3);
+    box-shadow: 0 30px 80px rgba(33, 7, 17, 0.55);
+    @apply relative overflow-hidden rounded-[2rem] border;
+  }
+
+  .gold-hairline {
+    background-image: linear-gradient(to right, transparent, rgba(214, 173, 114, 0.7), transparent);
+    @apply h-px w-full;
   }
 
   .btn-romantic {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-sm tracking-wide transition-all duration-300 bg-plum text-cream hover:bg-plum/90 hover:shadow-glow active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose focus-visible:ring-offset-2;
+    background-image: linear-gradient(to right, #641C32, #9E354B);
+    color: #F5EBDD;
+    border-color: rgba(214, 173, 114, 0.45);
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-sm tracking-wide transition-all duration-300 border active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  .btn-romantic:hover {
+    box-shadow: 0 0 40px rgba(214, 173, 114, 0.42);
   }
 
   .btn-soft {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-medium text-sm transition-all duration-300 bg-blush/80 text-plum border border-rose/30 hover:bg-blush hover:border-rose/60 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose focus-visible:ring-offset-2;
+    background-color: #F5EBDD;
+    color: #350B18;
+    border-color: rgba(214, 173, 114, 0.45);
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-medium text-sm transition-all duration-300 border active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  .btn-soft:hover {
+    background-color: rgba(214, 173, 114, 0.2);
   }
 
   .editorial-kicker {
-    @apply uppercase tracking-[0.26em] text-[11px] font-semibold text-plum/65;
+    color: rgba(53, 11, 24, 0.7);
+    @apply uppercase tracking-[0.26em] text-[11px] font-semibold;
   }
 }
 
@@ -47,16 +82,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFF9F4;
+  background: #F5EBDD;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(217, 149, 178, 0.45);
+  background: rgba(214, 183, 122, 0.55);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(73, 54, 75, 0.45);
+  background: rgba(100, 28, 50, 0.65);
 }
 
 @keyframes floatSlow {

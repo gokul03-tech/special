@@ -18,6 +18,8 @@ import {
   Calendar,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import SceneFrame from '../three/SceneFrame';
+import PhotoFallbackGrid from '../three/PhotoFallbackGrid';
 import FinalSurprise from '../components/FinalSurprise';
 import { TIMELINE_EVENTS } from '../data/timelineData';
 import { BUILTIN_PHOTOS } from '../data/photosData';
@@ -27,38 +29,38 @@ import { getAllPhotos, savePhoto, optimizeImageFile } from '../utils/db';
 const TREATMENT_STYLES = {
   happy: {
     badge: 'Happy Memory',
-    badgeClass: 'bg-blush/90 text-plum border border-rose/35',
-    cardClass: 'glass-card border-rose/30',
-    nodeClass: 'from-blush to-rose text-cream',
+    badgeClass: 'bg-burgundy/15 text-crimson border border-roseRed/35',
+    cardClass: 'glass-card border-gold/35',
+    nodeClass: 'from-burgundy to-roseRed text-ivory',
     icon: Heart,
   },
   emotional: {
     badge: 'Emotional Chapter',
-    badgeClass: 'bg-lavender/80 text-plum border border-plum/20',
-    cardClass: 'bg-white/60 backdrop-blur-xl border border-lavender shadow-glass',
-    nodeClass: 'from-lavender to-plum/70 text-cream',
+    badgeClass: 'bg-crimson/10 text-crimson border border-crimson/25',
+    cardClass: 'bg-ivory/90 backdrop-blur-xl border border-gold/35 shadow-glass',
+    nodeClass: 'from-crimson to-burgundy text-gold',
     icon: Feather,
   },
   gift: {
     badge: 'Gift Memory',
-    badgeClass: 'bg-rosegold/20 text-plum border border-rosegold/40',
-    cardClass: 'glass-card border-rosegold/35',
-    nodeClass: 'from-rosegold to-blush text-plum',
+    badgeClass: 'bg-gold/25 text-crimson border border-gold/50',
+    cardClass: 'glass-card border-gold/45',
+    nodeClass: 'from-gold to-burgundy text-ivory',
     icon: Gift,
   },
   night: {
     badge: 'Night Memory',
-    badgeClass: 'bg-midnight/90 text-blush border border-rose/40',
-    cardClass: 'glass-dark text-cream border-rose/35',
-    nodeClass: 'from-midnight to-rose text-cream',
+    badgeClass: 'bg-wine text-gold border border-gold/40',
+    cardClass: 'glass-dark text-ivory border-gold/35',
+    nodeClass: 'from-wine to-burgundy text-gold',
     icon: Moon,
   },
   achievement: {
     badge: 'Milestone Achievement',
-    badgeClass: 'bg-gradient-to-r from-rosegold to-plum text-cream border border-white/40',
+    badgeClass: 'bg-gradient-to-r from-gold to-burgundy text-ivory border border-gold/50',
     cardClass:
-      'bg-gradient-to-br from-cream via-blush/45 to-lavender/65 backdrop-blur-xl border-2 border-rosegold/60 shadow-rosegold',
-    nodeClass: 'from-rosegold via-rose to-plum text-cream',
+      'bg-gradient-to-br from-ivory via-ivory to-gold/20 backdrop-blur-xl border-2 border-gold/70 shadow-rosegold',
+    nodeClass: 'from-gold via-roseRed to-crimson text-ivory',
     icon: Award,
   },
 };
@@ -72,6 +74,8 @@ export default function OurStoryPage({ onReplayIntro }) {
   const [activeEventId, setActiveEventId] = useState(null);
   const [photos, setPhotos] = useState([]);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [timeline3DIndex, setTimeline3DIndex] = useState(0);
+  const [showTimeline3D, setShowTimeline3D] = useState(true);
 
   // Modal editing state
   const [editingNote, setEditingNote] = useState(false);
@@ -110,7 +114,7 @@ export default function OurStoryPage({ onReplayIntro }) {
         particleCount: 70,
         spread: 75,
         origin: { y: 0.6 },
-        colors: ['#F7DDE8', '#DCD1F1', '#C88D84', '#49364B'],
+        colors: ['#F5EBDD', '#9E354B', '#D6AD72', '#350B18'],
       });
     }
   };
@@ -169,9 +173,16 @@ export default function OurStoryPage({ onReplayIntro }) {
       particleCount: 95,
       spread: 85,
       origin: { y: 0.6 },
-      colors: ['#F7DDE8', '#DCD1F1', '#C88D84', '#FFF9F4', '#49364B'],
+      colors: ['#F5EBDD', '#9E354B', '#D6AD72', '#F5EBDD', '#350B18'],
     });
   };
+
+  const loadTimeline3D = () => import('../three/scenes/Timeline3D');
+  const timeline3DEvents = events.slice(0, 10).map((ev) => ({
+    ...ev,
+    photo: getEventPhotos(ev)[0]?.dataUrl || allPhotos[0]?.dataUrl,
+  }));
+  const activeTimeline3D = timeline3DEvents[timeline3DIndex] || timeline3DEvents[0];
 
   return (
     <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
@@ -180,6 +191,82 @@ export default function OurStoryPage({ onReplayIntro }) {
         title="From a Java Lab to a Lifetime"
         subtitle="Every real chapter between November 8, 2024 and now — the joy, the honest struggles, the gifts, and your proudest milestones. Click any moment to open its full memory."
       />
+
+      {showTimeline3D && activeTimeline3D && (
+        <section className="relative mb-12 overflow-hidden rounded-[2rem] border border-gold/30 bg-navy bg-cinematic-mesh shadow-cinematic">
+          <div className="relative h-[360px] sm:h-[440px]">
+            <SceneFrame
+              id="cinematic-timeline"
+              load={loadTimeline3D}
+              fallback={
+                <div className="p-6">
+                  <PhotoFallbackGrid
+                    photos={timeline3DEvents.map((ev, i) => ({ id: ev.id, dataUrl: ev.photo, caption: ev.title, date: ev.date }))}
+                  />
+                </div>
+              }
+              className="absolute inset-0"
+              sceneProps={{
+                events: timeline3DEvents,
+                activeIndex: timeline3DIndex,
+                onSelectIndex: setTimeline3DIndex,
+              }}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-navy/35" />
+            <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-navy/70 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+              <Sparkles className="h-3 w-3" />
+              <span>3D Memory Timeline</span>
+            </div>
+            <div className="absolute right-4 bottom-4 left-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-lg rounded-2xl border border-gold/30 bg-navy/80 px-4 py-3 backdrop-blur-md">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-gold/90">{activeTimeline3D.date}</p>
+                <p className="font-handwriting text-2xl text-gold">{activeTimeline3D.title}</p>
+                <p className="mt-1 line-clamp-2 text-xs text-warmcream/75">{activeTimeline3D.summary}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous chapter"
+                  onClick={() => setTimeline3DIndex((i) => (i - 1 + timeline3DEvents.length) % timeline3DEvents.length)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-navy/80 text-gold hover:bg-gold hover:text-navy"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <span className="rounded-full border border-gold/30 bg-navy/75 px-3 py-1.5 text-xs text-warmcream/80">
+                  {timeline3DIndex + 1} / {timeline3DEvents.length}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Next chapter"
+                  onClick={() => setTimeline3DIndex((i) => (i + 1) % timeline3DEvents.length)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-navy/80 text-gold hover:bg-gold hover:text-navy"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowTimeline3D(false)}
+            className="absolute top-4 right-4 z-10 rounded-full border border-gold/40 bg-navy/70 px-3 py-1.5 text-[11px] text-warmcream/80 hover:bg-navy"
+          >
+            Switch to Editorial View
+          </button>
+        </section>
+      )}
+      {!showTimeline3D && (
+        <div className="mb-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShowTimeline3D(true)}
+            className="btn-soft text-xs"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            Open 3D Memory Timeline
+          </button>
+        </div>
+      )}
 
       {/* Filter Pills */}
       <div className="mb-12 flex flex-wrap items-center justify-center gap-2">
@@ -209,7 +296,7 @@ export default function OurStoryPage({ onReplayIntro }) {
       <div className="relative">
         <div
           aria-hidden="true"
-          className="absolute left-5 md:left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-gradient-to-b from-rose/20 via-rosegold/80 to-lavender/40 shadow-[0_0_16px_rgba(217,149,178,0.6)]"
+          className="absolute left-5 md:left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-gradient-to-b from-gold/30 via-gold to-burgundy/60 shadow-[0_0_16px_rgba(214,173,114,0.6)]"
         />
 
         <div className="space-y-9">

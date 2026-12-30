@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Heart, RotateCcw } from 'lucide-react';
@@ -15,6 +15,16 @@ import OurStoryPage from './pages/OurStoryPage';
 import GalleryPage from './pages/GalleryPage';
 import SecretMessagesPage from './pages/SecretMessagesPage';
 
+const NewYearPage = lazy(() => import('./pages/NewYearPage'));
+
+function PageLoader() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="h-9 w-9 animate-spin rounded-full border-2 border-gold/30 border-t-gold" />
+    </div>
+  );
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -26,11 +36,11 @@ function ScrollToTop() {
 function NotFoundPage() {
   return (
     <div className="relative z-10 mx-auto max-w-xl px-4 py-24 text-center">
-      <Heart className="mx-auto h-10 w-10 text-rose fill-rose/40" />
-      <h1 className="mt-4 font-serif text-4xl font-semibold text-plum">
+      <Heart className="mx-auto h-10 w-10 text-roseRed fill-roseRed/40" />
+      <h1 className="mt-4 font-serif text-4xl font-semibold text-crimson">
         This Little Star Was Not Found
       </h1>
-      <p className="mt-3 text-sm text-plum/75">
+      <p className="mt-3 text-sm text-crimson/75">
         Let us take you right back to the heart of Azghai’s universe.
       </p>
       <Link to="/" className="btn-romantic mt-6">
@@ -136,7 +146,7 @@ function AppShell() {
 
   if (!hasAcceptedAgreement) {
     return (
-      <div className="min-h-screen bg-cream bg-romantic-mesh text-plum">
+      <div className="min-h-screen bg-crimson bg-cinematic-mesh text-ivory">
         <AgreementPage onAccepted={acceptAgreement} />
       </div>
     );
@@ -144,7 +154,7 @@ function AppShell() {
 
   if (!hasPassedHeartChallenge) {
     return (
-      <div className="min-h-screen bg-blush text-plum">
+      <div className="min-h-screen bg-wine bg-cinematic-mesh text-ivory">
         <FunnyHeartChallenge onComplete={completeHeartChallenge} onBack={backToAgreement} />
       </div>
     );
@@ -152,14 +162,14 @@ function AppShell() {
 
   if (!hasMetTeddy) {
     return (
-      <div className="min-h-screen bg-blush text-plum">
+      <div className="min-h-screen bg-burgundy bg-cinematic-mesh text-ivory">
         <TeddyWelcome onComplete={completeTeddyWelcome} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col relative bg-cream bg-romantic-mesh text-plum">
+    <div className="min-h-screen flex flex-col relative bg-ivory bg-romantic-mesh text-crimson">
       <ScrollToTop />
 
       <AnimatePresence>
@@ -173,25 +183,28 @@ function AppShell() {
       <Navbar onReplayIntro={replayIntro} />
 
       <main className="flex-1">
-        <Routes>
-          <Route path="/" element={<HomePage onReplayIntro={replayIntro} />} />
-          <Route path="/our-story" element={<OurStoryPage onReplayIntro={replayIntro} />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/secret-messages" element={<SecretMessagesPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<HomePage onReplayIntro={replayIntro} />} />
+            <Route path="/our-story" element={<OurStoryPage onReplayIntro={replayIntro} />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/secret-messages" element={<SecretMessagesPage />} />
+            <Route path="/new-year" element={<NewYearPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </main>
 
-      <footer className="relative z-10 border-t py-6 px-4 text-center text-xs border-white/60 text-plum/65 bg-cream/60">
-        <p className="font-serif text-base">
+      <footer className="relative z-10 border-t border-gold/25 py-6 px-4 text-center text-xs text-ivory/80 bg-wine">
+        <p className="font-serif text-base text-ivory">
           A World For Azghai ❤️ — From a Java Lab to a Lifetime
         </p>
         <button
           type="button"
           onClick={replayFromAgreement}
-          className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-rosegold/30 bg-white/75 px-3.5 py-1 text-[11px] font-medium text-plum/80 hover:bg-blush/60 transition-colors"
+          className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-crimson/80 px-3.5 py-1.5 text-[11px] font-medium text-gold hover:bg-gold hover:text-wine transition-colors"
         >
-          <RotateCcw className="h-3 w-3 text-rosegold" />
+          <RotateCcw className="h-3 w-3" />
           Replay Agreement &amp; Welcome
         </button>
       </footer>

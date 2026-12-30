@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -9,19 +9,32 @@ import {
   Clock,
   Award,
   ArrowRight,
+  Sparkles,
+  PartyPopper,
 } from 'lucide-react';
 import FinalSurprise from '../components/FinalSurprise';
-import { RevealOnScroll, ParallaxDrift } from '../components/MotionPrimitives';
+import Cinematic3DStage from '../components/Cinematic3DStage';
+import { RevealOnScroll } from '../components/MotionPrimitives';
 import { formatKolkataClock } from '../utils/dates';
+import { PHOTO_CATALOG } from '../data/photoCatalog';
 
 const QUICK_CHAPTERS = [
   { to: '/our-story', title: 'From a Java Lab to a Lifetime', tag: '19 Real Memories', icon: BookHeart },
-  { to: '/gallery', title: 'Photo Gallery', tag: 'Masonry & Years', icon: Camera },
-  { to: '/secret-messages', title: 'Something I Have Not Told You Yet...', tag: 'Locked Envelope', icon: Lock },
+  { to: '/gallery', title: 'Memories & 3D Gallery', tag: 'Polaroids, Cubes & More', icon: Camera },
+  { to: '/secret-messages', title: 'Something I Have Not Told You Yet...', tag: 'Love Letter', icon: Lock },
+  { to: '/new-year', title: '2027 Golden Fireworks', tag: 'New Year Celebration', icon: PartyPopper },
+];
+
+const CINEMATIC_MODES = [
+  { id: 'carousel', label: 'Rotating 3D Gallery' },
+  { id: 'scrapbook', label: '3D Scrapbook' },
+  { id: 'objects', label: 'Photo Objects' },
 ];
 
 export default function HomePage({ onReplayIntro }) {
   const [now, setNow] = useState(() => new Date());
+  const [cinematicMode, setCinematicMode] = useState('carousel');
+  const galleryPhotos = useMemo(() => PHOTO_CATALOG, []);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -30,53 +43,91 @@ export default function HomePage({ onReplayIntro }) {
 
   return (
     <div className="relative z-10">
-      {/* Editorial Hero */}
-      <section className="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6 lg:pt-14 lg:pb-20">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75 }}
-            className="lg:col-span-7 text-center lg:text-left"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-rosegold/35 bg-white/75 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-plum/80 backdrop-blur-md">
-              <Heart className="h-3.5 w-3.5 text-rosegold fill-rose/60" />
-              <span>Committed March 12, 2025 • Nov 8 Java Lab → Forever</span>
+      {/* Cinematic 3D Hero */}
+      <section className="relative mx-auto max-w-7xl px-4 pt-6 pb-14 sm:px-6 lg:pt-10 lg:pb-20">
+        <div className="cinematic-panel p-6 sm:p-10 lg:p-12">
+          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gold/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-deepblue/70 blur-3xl" />
+
+          <div className="relative z-10">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-navy/70 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-gold backdrop-blur-md">
+                <Heart className="h-3.5 w-3.5 fill-gold/60" />
+                <span>Committed March 12, 2025 • Nov 8 Java Lab → Forever</span>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs text-warmcream/70">
+                <Clock className="h-3.5 w-3.5 text-gold" />
+                {formatKolkataClock(now)}
+              </span>
             </div>
 
-            <h1 className="mt-6 font-serif text-4xl sm:text-6xl lg:text-[4.2rem] font-semibold leading-[1.06] tracking-tight text-plum">
-              A World Made Just For You, Azghai.
-            </h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85 }}
+              className="mt-6 max-w-4xl font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.06] tracking-tight text-ivory"
+            >
+              A LITTLE UNIVERSE, MADE JUST FOR US. <span className="text-gold">❤️</span>
+            </motion.h1>
+            <p className="mt-4 max-w-2xl font-serif text-lg sm:text-2xl italic leading-relaxed text-gold/90">
+              Every little picture has a story. Every story has a place here.
+            </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-              <Link to="/our-story" className="btn-romantic px-7 py-3.5 text-base shadow-glow">
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <Link to="/our-story" className="btn-romantic px-7 py-3.5 text-base bg-gold text-navy hover:bg-gold/90 shadow-glow">
                 <span>Read Our Timeline</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
+              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-gold/90">
+                <Sparkles className="h-3.5 w-3.5" />
+                {galleryPhotos.length} Real Photographs
+              </span>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Hero Portrait Card */}
-          <ParallaxDrift offset={16} className="lg:col-span-5">
-            <div className="glass-card relative rounded-[2.25rem] p-4 sm:p-5 overflow-hidden shadow-envelope">
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-[1.6rem] bg-blush/30 border border-white/70">
-                <img
-                  src="/photos/night-lights-saree.jpg"
-                  alt="Azghai under the fairy lights"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between px-2 text-xs text-plum/65">
-                <span className="font-handwriting text-xl text-plum/90">Azghai ❤️</span>
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="h-3.5 w-3.5 text-rosegold" />
-                  {formatKolkataClock(now)}
-                </span>
-              </div>
-            </div>
-          </ParallaxDrift>
+          <div className="relative z-10 mt-8">
+            <Cinematic3DStage
+              styleId="universe"
+              photos={galleryPhotos}
+              height="h-[380px] sm:h-[480px] lg:h-[540px]"
+            />
+          </div>
         </div>
       </section>
+
+      {/* Mixed 3D Photo Experiences */}
+      <RevealOnScroll className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="editorial-kicker">Cinematic Photo Universes</p>
+            <h2 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-navy">
+              Every Corner Holds A Different Memory
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {CINEMATIC_MODES.map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => setCinematicMode(mode.id)}
+                className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
+                  cinematicMode === mode.id
+                    ? 'bg-navy text-gold shadow-sm'
+                    : 'border border-gold/40 bg-warmcream text-navy/80 hover:bg-gold/20'
+                }`}
+              >
+                {mode.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <Cinematic3DStage
+          key={cinematicMode}
+          styleId={cinematicMode}
+          photos={galleryPhotos}
+          height="h-[420px] sm:h-[520px]"
+        />
+      </RevealOnScroll>
 
       {/* Story Highlights Preview + Insight Global Tribute */}
       <RevealOnScroll className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -107,28 +158,28 @@ export default function HomePage({ onReplayIntro }) {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-blush/45 p-5 border border-rose/30">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-rosegold">
+            <div className="rounded-2xl bg-burgundy/10 p-5 border border-roseRed/25">
+              <span className="text-[11px] font-semibold uppercase tracking-widest text-roseRed">
                 Mar 22, 2025
               </span>
-              <h3 className="mt-1.5 font-serif text-2xl font-semibold text-plum">
+              <h3 className="mt-1.5 font-serif text-2xl font-semibold text-crimson">
                 “I LOVE YOU.”
               </h3>
-              <p className="mt-2 text-sm text-plum/80">
+              <p className="mt-2 text-sm text-crimson/80">
                 Her brave, honest phone call acknowledging everything and choosing us with all her
                 heart.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-lavender/45 p-5 border border-rosegold/35">
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-rosegold">
-                <Award className="h-3.5 w-3.5" />
+            <div className="rounded-2xl bg-gold/15 p-5 border border-gold/45">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-burgundy">
+                <Award className="h-3.5 w-3.5 text-gold" />
                 Nov 27, 2026
               </span>
-              <h3 className="mt-1.5 font-serif text-2xl font-semibold text-plum">
+              <h3 className="mt-1.5 font-serif text-2xl font-semibold text-crimson">
                 Insight Global
               </h3>
-              <p className="mt-2 text-sm text-plum/80">
+              <p className="mt-2 text-sm text-crimson/80">
                 Your hard work, dedication, and dreams brought you here. I am so proud of you,
                 Azghai.
               </p>
@@ -172,7 +223,7 @@ export default function HomePage({ onReplayIntro }) {
               <div className="mt-6 flex flex-wrap justify-center md:justify-start gap-3">
                 <Link to="/gallery" className="btn-romantic text-xs sm:text-sm">
                   <Camera className="h-4 w-4" />
-                  Open Full Photo Gallery (29 Photos)
+                  Open Full Photo Gallery ({galleryPhotos.length} Photos)
                 </Link>
                 <Link to="/our-story" className="btn-soft text-xs sm:text-sm">
                   See Timeline Memories
@@ -202,7 +253,7 @@ export default function HomePage({ onReplayIntro }) {
                 className="glass-card group flex items-center justify-between gap-4 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:shadow-glow"
               >
                 <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blush to-lavender text-plum">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-burgundy to-crimson text-gold border border-gold/35">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div>
